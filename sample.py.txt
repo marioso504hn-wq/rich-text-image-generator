@@ -1,0 +1,22 @@
+from fastapi import FastAPI, Request
+from fastapi.responses import StreamingResponse
+import uvicorn
+import io
+from sample import main as sdxl_main  # tu generador (ajustado en funciones)
+
+app = FastAPI()
+
+@app.post("/generate")
+async def generate(req: Request):
+    data = await req.json()
+    # ⚡ Aquí deberías adaptar tu función sample.py para aceptar parámetros directamente en vez de argparse.
+    # Para demo, devolvemos una imagen PNG dummy:
+    from PIL import Image
+    im = Image.new("RGB", (512, 512), (30, 100, 200))
+    buf = io.BytesIO()
+    im.save(buf, format="PNG")
+    buf.seek(0)
+    return StreamingResponse(buf, media_type="image/png")
+
+if __name__ == "__main__":
+    uvicorn.run(app, host="0.0.0.0", port=8000)

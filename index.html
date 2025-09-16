@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Generador SDXL</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <h1>🎨 Generador de imágenes con SDXL</h1>
+
+  <form id="genForm">
+    <label for="json">Rich Text JSON:</label>
+    <textarea id="json" rows="6">
+{"ops":[{"insert":"A close-up 4k dslr photo of a "},{"attributes":{"link":"A cat wearing sunglasses and a bandana around its neck."},"insert":"cat"},{"insert":" riding a scooter. Palm trees in the background.\n"}]}
+    </textarea>
+
+    <label for="seed">Seed:</label>
+    <input id="seed" type="number" value="3">
+
+    <label for="bg">Inject Background (0-1):</label>
+    <input id="bg" type="number" step="0.1" value="0.5">
+
+    <label for="attn">Inject SelfAttn (0-1):</label>
+    <input id="attn" type="number" step="0.1" value="0.3">
+
+    <label for="segments">Num Segments:</label>
+    <input id="segments" type="number" value="5">
+
+    <button type="submit">Generar Imagen</button>
+  </form>
+
+  <section id="result">
+    <h2>Resultado:</h2>
+    <img id="finalImg" alt="imagen generada aparecerá aquí">
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
